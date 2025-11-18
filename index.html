@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Ôn Tập Tiếng Việt Lớp 3 - Tuần 13</title>
+    <style>
+        /* Thiết kế chung */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding-top: 50px; /* Khoảng trống cho header cố định */
+        }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #e0f7fa;
+            border-bottom: 3px solid #00bcd4;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            text-align: center;
+        }
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%; /* Bắt đầu từ ngoài cùng bên phải */
+            animation: marquee 15s linear infinite;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #00796b;
+            text-align: center;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* Container chính */
+        .quiz-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Tiêu đề bài ôn tập */
+        h1 {
+            color: #00796b;
+            text-align: center;
+            border-bottom: 2px solid #e0f7fa;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        /* Câu hỏi */
+        .question-item {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #cfd8dc;
+            border-radius: 8px;
+            background-color: #f9fbfd;
+            transition: all 0.3s ease;
+        }
+        .question-item.correct {
+            border-left: 5px solid #4caf50; /* Màu xanh lá */
+        }
+        .question-item.incorrect {
+            border-left: 5px solid #f44336; /* Màu đỏ */
+        }
+
+        .question-text {
+            font-weight: bold;
+            color: #0d47a1;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        /* Đáp án */
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .options label:hover {
+            background-color: #e0f7fa;
+        }
+        .options input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #00bcd4;
+        }
+        .correct-answer {
+            color: #4caf50;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .incorrect-answer {
+            color: #f44336;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* Nút gợi ý */
+        .hint-button {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+        }
+        .hint-button:hover {
+            background-color: #e65100;
+        }
+        .hint-text {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #fff3e0;
+            border: 1px dashed #ff9800;
+            border-radius: 5px;
+            display: none;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+        
+        /* Kết quả */
+        .results {
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid #00796b;
+            margin-top: 30px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            display: none;
+        }
+        .results p {
+            font-size: 1.2em;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .results .correct-count {
+            color: #4caf50;
+        }
+        .results .incorrect-count {
+            color: #f44336;
+        }
+        .conclusion {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fbe9e7;
+            border-left: 5px solid #f44336;
+            text-align: left;
+            font-weight: normal;
+            font-size: 1em;
+        }
+
+        /* Nút chức năng */
+        .button-group {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .button-group button {
+            padding: 12px 25px;
+            margin: 0 10px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .button-group button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+        #submit-btn {
+            background-color: #00bcd4;
+            color: white;
+        }
+        #submit-btn:hover {
+            background-color: #0097a7;
+        }
+        #review-btn, #restart-btn {
+            background-color: #90a4ae;
+            color: white;
+            display: none;
+        }
+        #review-btn:hover {
+            background-color: #607d8b;
+        }
+        #restart-btn:hover {
+            background-color: #607d8b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="marquee-container">
+            <div class="marquee-text">Design by cô Thuỳ Vinh</div>
+        </div>
+    </div>
+
+    <div class="quiz-container">
+        <h1>Bài Ôn Tập Tiếng Việt Lớp 3 - Tuần 13</h1>
+        <h2>📚 Các Bài: Tôi Yêu Em Tôi & Bạn Nhỏ Trong Nhà và Bài Tập Tổng Hợp</h2>
+        
+        <form id="quiz-form">
+            </form>
+
+        <div class="results" id="results">
+            </div>
+
+        <div class="button-group">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp Bài</button>
+            <button type="button" id="review-btn" onclick="reviewQuiz()">Xem Lại Bài Đã Làm</button>
+            <button type="button" id="restart-btn" onclick="restartQuiz()">Làm Lại Bài</button>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu câu hỏi được tổng hợp từ file em cung cấp
+        const allQuestions = [
+            // --- BÀI 23: TÔI YÊU EM TÔI - NHẬN BIẾT ---
+            {   id: '23.NB.1', 
+                text: 'Bài thơ “Tôi yêu em tôi” là của tác giả nào?', 
+                options: ['Phạm Hổ', 'Tăng Bạt Hổ', 'Phạm Tiến Duật', 'Tố Hữu'], 
+                answer: 'Phạm Hổ',
+                topic: 'Tác giả'
+            },
+            {   id: '23.NB.2', 
+                text: 'Hai câu thơ sau có thể được hiểu như thế nào? "Tôi yêu em tôi / Nó cười rúc rích"', 
+                options: ['Tôi yêu em tôi chỉ khi nó cười rúc rích', 'Tôi yêu em tôi nên nó cười rúc rích', 'Tiếng cười rúc rích của em tôi là xuất phát từ tôi.', 'Tôi yêu em tôi vì nó cười rúc rích'], 
+                answer: 'Tôi yêu em tôi vì nó cười rúc rích',
+                topic: 'Ý nghĩa câu thơ'
+            },
+            {   id: '23.NB.3', 
+                text: 'Mỗi khi bạn nhỏ đùa thì em gái thấy thế nào?', 
+                options: ['Thấy vui, thấy thích', 'Thấy bình thường', 'Thấy buồn, thấy ghét', 'Thấy thương anh.'], 
+                answer: 'Thấy vui, thấy thích',
+                topic: 'Tâm trạng nhân vật'
+            },
+            {   id: '23.NB.4', 
+                text: 'Mắt của em gái được tác giả miêu tả như thế nào?', 
+                options: ['Xanh biếc, trong như pha lê.', 'Giống như mắt mèo.', 'Đen ngời, trong veo như nước.', 'Cả A và B.'], 
+                answer: 'Đen ngời, trong veo như nước.',
+                topic: 'Biện pháp miêu tả'
+            },
+            {   id: '23.NB.5', 
+                text: 'Miệng và giọng nói của em gái được tác giả miêu tả như thế nào?', 
+                options: ['Miệng đỏ chót, giọng nói ấm áp', 'Miệng tươi hồng, nói như khướu hót', 'Miệng đen sì, nói như đấm vào tai', 'Miệng và giọng nói không có gì đặc biệt.'], 
+                answer: 'Miệng tươi hồng, nói như khướu hót',
+                topic: 'Biện pháp miêu tả'
+            },
+            {   id: '23.NB.6', 
+                text: 'Khổ thơ thứ ba kể về gì?', 
+                options: ['Em gái lấy hoa lan, hoa lí cài đầu khiến hương thơm trùm khắp quanh nhà.', 'Em gái nấp sau bụi cây chờ anh đi qua thì nhảy ra ôm lấy.', 'Tình yêu giữa bạn nhỏ và em gái', 'Tất cả các đáp án trên.'], 
+                answer: 'Em gái lấy hoa lan, hoa lí cài đầu khiến hương thơm trùm khắp quanh nhà.',
+                topic: 'Nội dung khổ thơ'
+            },
+            {   id: '23.NB.7', 
+                text: 'Khi bạn nhỏ đi đâu lâu, em gái đã làm gì?', 
+                options: ['Mong, nhắc.', 'Nấp sau cây rồi bất ngờ oà ra ôm chặt lấy anh', 'Khóc sướt mướt.', 'Cả A và B.'], 
+                answer: 'Cả A và B.',
+                topic: 'Hành động nhân vật'
+            },
+            {   id: '23.NB.8', 
+                text: 'Khi đang ở trên đường về nhà, em gái đã làm những gì?', 
+                options: ['Chạy đi lang thang khắp nơi, đến tối mới về nhà', 'Tìm hoa bắt bướm', 'Cùng bạn bắt bướm, cười dưới hàng tre', 'Chạy đến chỗ của anh trai.'], 
+                answer: 'Cùng bạn bắt bướm, cười dưới hàng tre',
+                topic: 'Hoạt động nhân vật'
+            },
+            // --- BÀI 23: TÔI YÊU EM TÔI - THÔNG HIỂU ---
+            {   id: '23.TH.1', 
+                text: 'Đâu là nội dung của khổ thơ thứ nhất?', 
+                options: ['Em gái mang màu sắc trẻ thơ nhưng trưởng thành.', 'Bạn nhỏ yêu em gái vì em gái luôn tươi vui.', 'Tiếng cười khúc khích đặc biệt.', 'Tất cả các đáp án trên.'], 
+                answer: 'Bạn nhỏ yêu em gái vì em gái luôn tươi vui.',
+                topic: 'Nội dung khổ thơ'
+            },
+            {   id: '23.TH.2', 
+                text: 'Em gái của bạn nhỏ hiện lên như thế nào qua hai khổ thơ 2 và 3?', 
+                options: ['Mang đậm tâm hồn trẻ thơ', 'Tình cảm sâu lắng của hai anh em', 'Chỉ thích chơi đùa, không chịu học hành', 'Xinh xắn, đáng yêu, dễ thương'], 
+                answer: 'Xinh xắn, đáng yêu, dễ thương',
+                topic: 'Cảm nhận nhân vật'
+            },
+            {   id: '23.TH.3', 
+                text: 'Hai câu thơ sau thể hiện điều gì ở em gái? "Nó nấp sau cây / Oà ra ôm chặt"', 
+                options: ['Sự tinh nghịch, bộc lộ cảm xúc trực tiếp', 'Em gái dở hơi', 'Em gái biết cách lấy lòng anh', 'Em gái rất giỏi chơi trốn tìm.'], 
+                answer: 'Sự tinh nghịch, bộc lộ cảm xúc trực tiếp',
+                topic: 'Phẩm chất nhân vật'
+            },
+            {   id: '23.TH.4', 
+                text: 'Khổ thơ thứ tư cho thấy điều gì sau đây?', 
+                options: ['Bạn nhỏ luôn biết cách để em gái nhớ mình', 'Bạn nhỏ được em gái rất yêu quý', 'Em gái rất biết cách hù hoạ doạ anh trai', 'Tất cả các đáp án trên.'], 
+                answer: 'Bạn nhỏ được em gái rất yêu quý',
+                topic: 'Ý nghĩa khổ thơ'
+            },
+            {   id: '23.TH.5', 
+                text: 'Sự vật nào sau đây bắt đầu bằng “r”? (Hình D: bó rơm/đống rơm)', 
+                options: ['[Vòng cao su]', '[Con dao]', '[Tập giấy]', '[Bó rơm/Đống rơm]'], 
+                answer: '[Bó rơm/Đống rơm]',
+                topic: 'Luyện từ'
+            },
+            // --- BÀI 23: TÔI YÊU EM TÔI - VẬN DỤNG & VẬN DỤNG CAO ---
+            {   id: '23.VD.1', 
+                text: 'Phẩm chất gì của em gái được thể hiện qua việc vẽ thỏ luôn có đôi?', 
+                options: ['Đáng yêu', 'Tinh tế', 'Tốt bụng', 'Tất cả các đáp án trên.'], 
+                answer: 'Tốt bụng',
+                topic: 'Phẩm chất nhân vật'
+            },
+            {   id: '23.VD.2', 
+                text: 'Qua bài thơ, ta có thể nói gì về bạn nhỏ (người anh)?', 
+                options: ['Bạn nhỏ đã rất chú ý đến em gái mình, hiểu em là người như thế nào.', 'Bạn nhỏ không yêu thích em gái vì nó rất trẻ con.', 'Bạn nhỏ có một tư tưởng giản dị, chất phác của người thôn quê.', 'Cả A và B.'], 
+                answer: 'Bạn nhỏ đã rất chú ý đến em gái mình, hiểu em là người như thế nào.',
+                topic: 'Cảm nhận nhân vật'
+            },
+            {   id: '23.VD.3', 
+                text: 'Nội dung chính của bài thơ là gì?', 
+                options: ['Câu chuyện cảm động về tình cảm anh em trong một gia đình có hoàn cảnh khó khăn.', 'Người anh yêu quý em gái bởi sự xinh đẹp, tươi vui, đáng yêu, hồn nhiên, tinh nghịch, tốt bụng ở em gái mình.', 'Nêu lên một sự thật rằng nếu em gái xinh đẹp, đáng yêu thì sẽ được anh trai yêu thương vô bờ bến.', 'Cả A và C.'], 
+                answer: 'Người anh yêu quý em gái bởi sự xinh đẹp, tươi vui, đáng yêu, hồn nhiên, tinh nghịch, tốt bụng ở em gái mình.',
+                topic: 'Nội dung chính'
+            },
+            {   id: '23.VD.4', 
+                text: 'Sự vật nào sau đây bắt đầu bằng “gi”? (Hình A: Gió bão/Giông)', 
+                options: ['[Gió bão/Giông]', '[Con ruồi/Giòi]', '[Má/Gương mặt]', '[Bông cải/Rau]'], 
+                answer: '[Gió bão/Giông]',
+                topic: 'Luyện từ'
+            },
+            {   id: '23.VD.5', 
+                text: 'Hãy điền chữ cái phù hợp vào chỗ trống: “Sau nhiểu năm tháng b(1) chải đủ mọi nghề thì giờ đây anh đã có một công việc ổn định với mức l(2) t(3) đối. Điều đó có thể là bình th(4) với người khác, nhưng với anh, đó là điều tuyệt vời.”', 
+                options: ['ương, ường, ưởng, ươn', 'ươn, ương, ườn, ưởng', 'ươn, ương, ương, ường', 'ướng, ươn, ươn, ường'], 
+                answer: 'ươn, ương, ương, ường',
+                hint: 'Đáp án là: bươn chải, lương, tương đối, bình thường',
+                topic: 'Điền từ'
+            },
+            {   id: '23.VDC.1', 
+                text: 'Chi tiết nào cho thấy bạn nhỏ rất hiểu sở thích, tính tình của em mình?', 
+                options: ['Nó thích vẽ lắm, vẽ thỏ phải có đôi vì sợ thỏ một không có bạn chơi.', 'Nó thích tắm mưa, vầy nước, thích giúp đỡ người khác.', 'Bạn nhỏ quen thuộc và nhận ra ngay tiếng của em mình khi đang ở trên đường về nhà.', 'Cả A và C.'], 
+                answer: 'Cả A và C.',
+                topic: 'Cảm nhận nhân vật'
+            },
+            {   id: '23.VDC.2', 
+                text: 'Câu tục ngữ “Chị ngã em nâng” phải hiểu như thế nào cho đúng?', 
+                options: ['Nếu chị ngã xuống thì em cần phải ra nâng chị dậy.', 'Chị ngã là trách nhiệm của em.', 'Sự yêu thương, đùm bọc lẫn nhau giữa những người trong gia đình, nếu ai đó gặp khó khăn thì thành viên khác phải giúp đỡ.', 'Anh chị em trong gia đình phải sống hoà thuận, không được để cho nhau gặp khó khăn.'], 
+                answer: 'Sự yêu thương, đùm bọc lẫn nhau giữa những người trong gia đình, nếu ai đó gặp khó khăn thì thành viên khác phải giúp đỡ.',
+                topic: 'Tục ngữ'
+            },
+
+            // --- BÀI 24: BẠN NHỎ TRONG NHÀ - NHẬN BIẾT ---
+            {   id: '24.NB.1', 
+                text: 'Bài đọc “Bạn nhỏ trong nhà” dựa theo truyện của ai?', 
+                options: ['Nguyễn Quang Sáng', 'Kim Lân', 'Thanh Hải', 'Trần Đức Tiến'], 
+                answer: 'Trần Đức Tiến',
+                topic: 'Tác giả'
+            },
+            {   id: '24.NB.2', 
+                text: 'Theo đoạn đầu bài đọc, bạn nhỏ vẫn nhỡ điều gì?', 
+                options: ['Nhớ ngày đầu tiên nhà bạn nhỏ có một chú chó nhỏ.', 'Nhớ đến niềm vui với con chó đã chết.', 'Nhớ đến khu chợ nơi cùng mẹ đi mua chó.', 'Tất cả các đáp án trên.'], 
+                answer: 'Nhớ ngày đầu tiên nhà bạn nhỏ có một chú chó nhỏ.',
+                topic: 'Nội dung đoạn đầu'
+            },
+            {   id: '24.NB.3', 
+                text: 'Buổi sáng hôm đầu tiên gặp chú chó, bạn nhỏ đã nghe thấy tiếng gì?', 
+                options: ['Tiếng cào khẽ vào cửa phòng.', 'Tiếng kêu gâu gâu.', 'Tiếng sủa inh ỏi.', 'Tiếng kêu cứu đáng thương của chú chó.'], 
+                answer: 'Tiếng cào khẽ vào cửa phòng.',
+                topic: 'Chi tiết trong bài'
+            },
+            {   id: '24.NB.4', 
+                text: 'Khi mở cửa ra, bạn nhỏ nhìn thấy chú chó trông như thế nào?', 
+                options: ['Nó tuyệt xinh', 'Nó có lông trắng, khoang đen', 'Nó có đôi mắt tròn xoe và loáng ướt.', 'Tất cả các đáp án trên.'], 
+                answer: 'Tất cả các đáp án trên.',
+                topic: 'Miêu tả nhân vật'
+            },
+            {   id: '24.NB.5', 
+                text: 'Chú chó đã làm gì khi gặp bạn nhỏ lần đầu tiên?', 
+                options: ['Mừng rỡ, quấn quýt với bạn nhỏ như hình với bóng.', 'Chú chó rúc vào chân bạn nhỏ, nức lên những tiếng khe khẽ trong cổ, ngoáy tít cái đuôi bé xíu.', 'Không để bạn nhỏ động vào mình, tỏ ra dữ tợn.', 'Chú chó mang đến cho bạn nhỏ một món quà đặc biệt.'], 
+                answer: 'Chú chó rúc vào chân bạn nhỏ, nức lên những tiếng khe khẽ trong cổ, ngoáy tít cái đuôi bé xíu.',
+                topic: 'Hành động nhân vật'
+            },
+            {   id: '24.NB.6', 
+                text: 'Cúp có sở thích là gì?', 
+                options: ['Thích nhìn bạn nhỏ làm bài tập về nhà.', 'Thích nghe bạn nhỏ đọc truyện.', 'Thích cùng bố của bạn nhỏ đi mua thịt chó.', 'Một sở thích khác.'], 
+                answer: 'Thích nghe bạn nhỏ đọc truyện.',
+                topic: 'Sở thích nhân vật'
+            },
+            {   id: '24.NB.7', 
+                text: 'Tình trạng của bạn nhỏ và Cúp hiện tại là gì?', 
+                options: ['Ngày ngày quấn quýt bên nhau.', 'Ngày càng xa cách do bạn nhỏ phải đi học ở xa.', 'Bạn nhỏ mất Cúp.', 'Cúp được em gái của bạn nhỏ yêu chiều hơn nên giờ đây không quan tâm đến bạn nhỏ nữa.'], 
+                answer: 'Ngày ngày quấn quýt bên nhau.',
+                topic: 'Nội dung chính'
+            },
+            {   id: '24.NB.8', 
+                text: 'Đâu là những từ ngữ chỉ đồ đạc trong nhà?', 
+                options: ['Quạt, điều hoà, tủ lạnh, ti vi', 'Giường, ghế, tủ, thuyền', 'Bếp, lò vi sóng, nồi, tàu', 'Bồn cầu, vòi hoa sen, bàn, ô tô.'], 
+                answer: 'Quạt, điều hoà, tủ lạnh, ti vi',
+                topic: 'Từ ngữ'
+            },
+
+            // --- BÀI 24: BẠN NHỎ TRONG NHÀ - THÔNG HIỂU ---
+            {   id: '24.TH.1', 
+                text: 'Câu nào trong bài đọc có chứa hình ảnh so sánh?', 
+                options: ['Chú chó nhỏ bé hơn những chú chó khác tôi thường thấy.', 'Nhưng so với những con chó bình thường khác, Cúp không thua kém gì.', 'Nó rúc vào chân tôi, nức lên những tiếng khe khẽ trong cổ, cái đuôi bé xíu ngoáy tít, hệt như một đứa trẻ làm nũng mẹ.', 'Tất cả các đáp án trên.'], 
+                answer: 'Nó rúc vào chân tôi, nức lên những tiếng khe khẽ trong cổ, cái đuôi bé xíu ngoáy tít, hệt như một đứa trẻ làm nũng mẹ.',
+                topic: 'Biện pháp so sánh'
+            },
+            {   id: '24.TH.2', 
+                text: 'Những hành động của chú trong ngày đầu tiên gặp bạn nhỏ thể hiện điều gì?', 
+                options: ['Chú chó thích bạn nhỏ và muốn được cùng bạn nhỏ đi học.', 'Chú chó thích bạn nhỏ và mong muốn được bạn nhỏ yêu thương.', 'Chú chó muốn bạn nhỏ thành chủ của mình.', 'Chú chó thông minh đáo để, có thể trở thành một thành viên trong gia đình.'], 
+                answer: 'Chú chó thích bạn nhỏ và mong muốn được bạn nhỏ yêu thương.',
+                topic: 'Cảm xúc nhân vật'
+            },
+            {   id: '24.TH.3', 
+                text: 'Bạn nhỏ đặt tên cho chú chó là gì?', 
+                options: ['Hot Dog', 'Nhỏ Trắng Đen', 'Cúp', 'Mèo'], 
+                answer: 'Cúp',
+                topic: 'Chi tiết trong bài'
+            },
+            {   id: '24.TH.4', 
+                text: 'Bạn nhỏ chưa dạy chú chó điều gì?', 
+                options: ['Làm xiếc', 'Làm chó', 'Làm người yêu', 'Cách trở thành Hao Thiên Khuyển.'], 
+                answer: 'Làm xiếc',
+                topic: 'Chi tiết trong bài'
+            },
+            {   id: '24.TH.5', 
+                text: 'Tại sao có thể nói Cúp không thua kém những con chó bình thường khác?', 
+                options: ['Vì Cúp biết chui vào gầm giường lấy trái banh.', 'Vì Cúp biết đem cho tôi chiếc khăn lau nhà.', 'Vì Cúp biết đưa hai chân trước lên mỗi khi tôi chìa tay cho nó bắt.', 'Tất cả các đáp án trên.'], 
+                answer: 'Tất cả các đáp án trên.',
+                topic: 'Miêu tả nhân vật'
+            },
+            {   id: '24.TH.6', 
+                text: 'Đâu là những từ ngữ chỉ vật nuôi trong nhà?', 
+                options: ['Mèo, chó, chim', 'Mèo, hồ, sư tử', 'Chó, cáo, lợn', 'Ruồi, muỗi, sâu.'], 
+                answer: 'Mèo, chó, chim',
+                topic: 'Từ ngữ'
+            },
+            {   id: '24.TH.7', 
+                text: 'Các sự vật được so sánh với nhau trong đoạn thơ "Hai bàn tay em / Như hoa đầu cành" là gì?', 
+                options: ['Tay em và hoa', 'Em và cành', 'Hai bàn tay em và hoa đầu cành', 'Cả hai câu thơ'], 
+                answer: 'Hai bàn tay em và hoa đầu cành',
+                topic: 'Biện pháp so sánh'
+            },
+
+            // --- BÀI 24: BẠN NHỎ TRONG NHÀ - VẬN DỤNG & VẬN DỤNG CAO ---
+            {   id: '24.VD.1', 
+                text: 'Câu nào trong bài đọc thể hiện rằng Cúp rất thích nghe bạn nhỏ đọc truyện?', 
+                options: ['Mỗi khi tôi lấy cuốn truyện ra đọc là y như rằng Cúp dù đang ở bất cứ nơi nào cũng lao vút như tên bay tới chỗ tôi, ngồi lên đùi tôi, nghe tôi đọc sách.', 'Mỗi khi tôi đọc cho Cúp nghe, nó nằm khoanh tròn trên lòng tôi.', 'Lúc tôi đọc xong, gấp sách lại, đã thấy cu cậu ngủ khò từ lúc nào.', 'Cả B và C.'], 
+                answer: 'Cả B và C.',
+                topic: 'Chi tiết trong bài'
+            },
+            {   id: '24.VD.2', 
+                text: 'Đâu là một biểu hiện nói lên tình cảm giữa bạn nhỏ và chú chó?', 
+                options: ['Bạn nhỏ và Cúp chiều nào cũng ra đầu ngõ hóng mát.', 'Bạn nhỏ luôn ngủ chung với Cúp.', 'Mỗi khi bạn nhỏ đi học về, Cúp chạy vọt ra, chốm hai chân trước lên mừng rỡ.', 'Tất cả các đáp án trên.'], 
+                answer: 'Mỗi khi bạn nhỏ đi học về, Cúp chạy vọt ra, chốm hai chân trước lên mừng rỡ.',
+                topic: 'Tình cảm nhân vật'
+            },
+            {   id: '24.VD.3', 
+                text: 'Nội dung của bài đọc là gì?', 
+                options: ['Sự yêu thương, quấn quít bên nhau của bạn nhỏ và chú chó. Chú chó dù là động vật nhưng được bạn nhỏ coi như là một người bạn thân thiết.', 'Những hoạt động thú vị của chú chó mà bạn nhỏ đã cưu mang giúp cho bạn nhỏ chống chọi qua những ngày tháng khó khăn, qua đó làm cho tình cảm của hai bên sâu đậm.', 'Chó cần phải được coi như là bạn thân của con người, như thế thì tấm lòng lương thiện trong xã hội mới được cải thiện.', 'Một nội dung khác.'], 
+                answer: 'Sự yêu thương, quấn quít bên nhau của bạn nhỏ và chú chó. Chú chó dù là động vật nhưng được bạn nhỏ coi như là một người bạn thân thiết.',
+                topic: 'Nội dung chính'
+            },
+            {   id: '24.VD.4', 
+                text: 'Câu văn nào trong đoạn văn "Tôi quên thế nào được những cảm giác trong sáng ấy nảy nở trong lòng tôi như mấy cánh hoa tươi mỉm cười giữa bầu trời quang đãng." có hình ảnh so sánh?', 
+                options: ['Hằng năm, cứ vào cuối thu, lá ngoài đường rụng nhiều, lòng tôi lại nao nức những kỉ niệm mơn man của buổi tựu trường.', 'Tôi quên thế nào được những cảm giác trong sáng ấy nảy nở trong lòng tôi như mấy cánh hoa tươi mỉm cười giữa bầu trời quang đãng.', 'Buổi mai hôm ấy, một buổi mai đầy sương thu và gió lạnh, mẹ tôi âu yếm nắm tay tôi dẫn đi trên con đường làng dài và hẹp.', 'Không có câu nào.'], 
+                answer: 'Tôi quên thế nào được những cảm giác trong sáng ấy nảy nở trong lòng tôi như mấy cánh hoa tươi mỉm cười giữa bầu trời quang đãng.',
+                topic: 'Biện pháp so sánh'
+            },
+            {   id: '24.VDC.1', 
+                text: 'Tác dụng chính của biện pháp so sánh trong thơ văn là gì?', 
+                options: ['Giúp người đọc dễ hình dung ra được nội dung.', 'Tăng khả năng biểu đạt.', 'Thể hiện ý đồ nghệ thuật của tác giả.', 'Tất cả các phương án trên.'], 
+                answer: 'Tăng khả năng biểu đạt.',
+                topic: 'Biện pháp so sánh'
+            },
+            {   id: '24.VDC.2', 
+                text: 'Đâu là hình ảnh so sánh trong đoạn thơ: "Ông là buổi trời chiều / Cháu là ngày rạng sáng."', 
+                options: ['Bế cháu ông thủ thỉ, cháu khoẻ hơn ông nhiều', 'Cháu khoẻ hơn ông nhiều', 'Hình ảnh cháu được đặt trong tương quan với ông.', 'Ông là buổi trời chiều, cháu là ngày rạng sáng.'], 
+                answer: 'Ông là buổi trời chiều, cháu là ngày rạng sáng.',
+                topic: 'Biện pháp so sánh'
+            },
+
+            // --- PHIẾU BÀI TẬP SỐ 4 & 5 - TỔNG HỢP ---
+            {   id: 'BT.4.1', 
+                text: 'Chọn đáp án điền dấu hỏi hoặc dấu ngã đúng: rực r__', 
+                options: ['ỡ', 'ỏ', 'ọ', 'ỗ'], 
+                answer: 'ỡ',
+                topic: 'Chính tả (Dấu hỏi/ngã)'
+            },
+            {   id: 'BT.4.2', 
+                text: 'Chọn câu sắp xếp đúng từ: nay / em / hôm / nghỉ / học / được', 
+                options: ['Hôm nay em được nghỉ học.', 'Em hôm nay được nghỉ học.', 'Em được hôm nay nghỉ học.', 'Hôm nay được em nghỉ học.'], 
+                answer: 'Hôm nay em được nghỉ học.',
+                topic: 'Sắp xếp câu'
+            },
+            {   id: 'BT.4.3', 
+                text: 'Chọn từ chứa vần ăp, ôp, ep thích hợp: …… cải', 
+                options: ['bắp', 'bóp', 'xếp', 'lắp'], 
+                answer: 'bắp',
+                topic: 'Vần'
+            },
+            {   id: 'BT.4.4', 
+                text: 'Chọn bộ gồm toàn môn thể thao', 
+                options: ['Bóng đá – Bơi lội – Cầu lông – Bóng rổ – Chạy bộ', 'Bóng đá – Học bài – Bơi – Ăn cơm – Múa', 'Chạy bộ – Nhảy dây – Ngồi – Hát – Nặn đất', 'Đá bóng – Viết chữ – Cầu lông – Đọc sách – Bơi'], 
+                answer: 'Bóng đá – Bơi lội – Cầu lông – Bóng rổ – Chạy bộ',
+                topic: 'Từ loại (Thể thao)'
+            },
+            {   id: 'BT.4.5', 
+                text: 'Nối câu với chủ thể đúng: Mẹ bé', 
+                options: ['gặt lúa trên đồng ruộng', 'đi thu hoạch chè', 'một ngôi nhà tặng cô giáo', 'ra suối tắm mát'], 
+                answer: 'đi thu hoạch chè',
+                topic: 'Nối câu'
+            },
+            {   id: 'BT.4.6', 
+                text: 'Điền vần đúng: cái k__nh', 
+                options: ['anh', 'ênh', 'inh', 'anh'], 
+                answer: 'ênh',
+                topic: 'Vần'
+            },
+            {   id: 'BT.4.7', 
+                text: 'Chọn câu chứa đúng từ "ngôi trường"', 
+                options: ['Ngôi trường của em rất đẹp.', 'Em ăn ngôi trường.', 'Ngôi trường đang bay.', 'Ngôi trường ở trên cây.'], 
+                answer: 'Ngôi trường của em rất đẹp.',
+                topic: 'Sử dụng từ'
+            },
+            {   id: 'BT.4.8', 
+                text: 'Điền phụ âm đầu: _éo co', 
+                options: ['c', 'k'], 
+                answer: 'c',
+                topic: 'Chính tả (c/k)'
+            },
+            {   id: 'BT.5.1', 
+                text: 'Chọn bộ gồm toàn tên quả', 
+                options: ['Táo – Xoài – Cam – Chuối – Dưa hấu', 'Táo – Bút – Vở – Chuối – Cam', 'Xoài – Gạo – Cam – Táo – Xe', 'Chuối – Hồng – Bàn – Táo – Cam'], 
+                answer: 'Táo – Xoài – Cam – Chuối – Dưa hấu',
+                topic: 'Từ loại (Tên quả)'
+            },
+            {   id: 'BT.5.2', 
+                text: 'Chọn câu sắp xếp đúng từ: lão / con / bắt / vàng / cá / được / ông', 
+                options: ['Ông lão bắt được con cá vàng.', 'Con cá vàng bắt được ông lão.', 'Ông bắt cá vàng lão được con.', 'Lão con được ông cá vàng bắt.'], 
+                answer: 'Ông lão bắt được con cá vàng.',
+                topic: 'Sắp xếp câu'
+            },
+            {   id: 'BT.5.3', 
+                text: 'Chọn lời giải đố đúng: "Con gì đẹp nhất loài chim / Đuôi xòe … như nghìn cánh hoa?"', 
+                options: ['sặc sỡ – con công', 'đỏ – con gà', 'tím – con sáo', 'xanh – con vẹt'], 
+                answer: 'sặc sỡ – con công',
+                topic: 'Giải đố'
+            },
+            {   id: 'BT.5.4', 
+                text: 'Chọn câu đúng chứa từ "cầu tre"', 
+                options: ['Ở quê em có chiếc cầu tre nhỏ.', 'Cầu tre biết đi.', 'Em ăn cầu tre.', 'Cầu tre là con vật.'], 
+                answer: 'Ở quê em có chiếc cầu tre nhỏ.',
+                topic: 'Sử dụng từ'
+            },
+            {   id: 'BT.5.5', 
+                text: 'Điền phụ âm đầu: hoa _úc', 
+                options: ['c', 'k'], 
+                answer: 'c',
+                topic: 'Chính tả (c/k)'
+            },
+            {   id: 'BT.5.6', 
+                text: 'Điền phụ âm đầu: nhảy _ây', 
+                options: ['d', 'gi'], 
+                answer: 'd',
+                topic: 'Chính tả (d/gi)'
+            },
+            {   id: 'BT.5.7', 
+                text: 'Chọn nhóm toàn bộ phận cơ thể', 
+                options: ['Đầu – tay – chân – mắt – tai', 'Bàn – ghế – đầu – tay', 'Mũi – chân – bàn – áo', 'Tóc – vai – xe – mũ'], 
+                answer: 'Đầu – tay – chân – mắt – tai',
+                topic: 'Từ loại (Bộ phận cơ thể)'
+            },
+            {   id: 'BT.5.8', 
+                text: 'Nối câu với chủ thể đúng: Con trâu', 
+                options: ['bơi tung tăng', 'gặm cỏ trên bờ đê', 'bay trên trời', 'đón bình minh'], 
+                answer: 'gặm cỏ trên bờ đê',
+                topic: 'Nối câu'
+            }
+        ];
+
+        let shuffledQuestions = [];
+        let userAnswers = {};
+        const quizForm = document.getElementById('quiz-form');
+        const resultsDiv = document.getElementById('results');
+        const submitBtn = document.getElementById('submit-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Hàm xáo trộn mảng (Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Hàm tạo HTML cho câu hỏi
+        function renderQuiz() {
+            quizForm.innerHTML = '';
+            resultsDiv.style.display = 'none';
+            submitBtn.style.display = 'inline-block';
+            reviewBtn.style.display = 'none';
+            restartBtn.style.display = 'none';
+
+            // Xáo trộn câu hỏi và đáp án
+            shuffledQuestions = shuffleArray([...allQuestions]);
+
+            shuffledQuestions.forEach((q, index) => {
+                const questionNumber = index + 1;
+                const questionElement = document.createElement('div');
+                questionElement.classList.add('question-item');
+                questionElement.setAttribute('data-question-id', q.id);
+
+                // Xáo trộn đáp án của từng câu
+                const shuffledOptions = shuffleArray([...q.options]);
+                
+                let optionsHtml = '<div class="options">';
+                shuffledOptions.forEach((option, optionIndex) => {
+                    const optionId = `q${questionNumber}-${optionIndex}`;
+                    const inputName = `q${questionNumber}`;
+                    optionsHtml += `
+                        <label for="${optionId}">
+                            <input type="radio" id="${optionId}" name="${inputName}" value="${option}">
+                            ${String.fromCharCode(65 + optionIndex)}. ${option}
+                        </label>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                // Thêm nút gợi ý và text
+                const hintHtml = q.hint ? `
+                    <button type="button" class="hint-button" onclick="toggleHint(this)">Gợi ý</button>
+                    <div class="hint-text">${q.hint}</div>
+                ` : '';
+
+                questionElement.innerHTML = `
+                    <div class="question-text">Câu ${questionNumber}: ${q.text}</div>
+                    ${optionsHtml}
+                    ${hintHtml}
+                `;
+                quizForm.appendChild(questionElement);
+            });
+        }
+
+        // Hàm hiển thị/ẩn gợi ý
+        function toggleHint(button) {
+            const hintText = button.nextElementSibling;
+            if (hintText.style.display === 'block') {
+                hintText.style.display = 'none';
+                button.textContent = 'Gợi ý';
+            } else {
+                hintText.style.display = 'block';
+                button.textContent = 'Ẩn Gợi ý';
+            }
+        }
+
+        // Hàm nộp bài
+        function submitQuiz() {
+            let correctCount = 0;
+            let incorrectCount = 0;
+            const incorrectTopics = new Set();
+            userAnswers = {};
+
+            shuffledQuestions.forEach((q, index) => {
+                const questionElement = document.querySelector(`.question-item[data-question-id="${q.id}"]`);
+                const inputName = `q${index + 1}`;
+                const selectedOption = document.querySelector(`input[name="${inputName}"]:checked`);
+                const correctAnswer = q.answer;
+                
+                // Vô hiệu hóa tất cả radio buttons sau khi nộp bài
+                questionElement.querySelectorAll('input[type="radio"]').forEach(radio => radio.disabled = true);
+                
+                // Reset class
+                questionElement.classList.remove('correct', 'incorrect');
+
+                if (selectedOption) {
+                    const userAnswer = selectedOption.value;
+                    userAnswers[q.id] = userAnswer;
+
+                    // Xóa các thông báo cũ
+                    questionElement.querySelectorAll('.correct-answer, .incorrect-answer').forEach(el => el.remove());
+                    
+                    if (userAnswer === correctAnswer) {
+                        correctCount++;
+                        // Tô màu đáp án đúng đã chọn
+                        selectedOption.parentElement.style.backgroundColor = '#e8f5e9'; // Xanh nhạt
+                    } else {
+                        incorrectCount++;
+                        incorrectTopics.add(q.topic);
+                        
+                        // Tô màu đáp án sai đã chọn
+                        selectedOption.parentElement.style.backgroundColor = '#fbe9e7'; // Đỏ nhạt
+                        
+                        // Thêm thông báo đáp án đúng
+                        const correctMessage = document.createElement('div');
+                        correctMessage.classList.add('correct-answer');
+                        correctMessage.textContent = `Đáp án đúng: ${correctAnswer}`;
+                        questionElement.appendChild(correctMessage);
+                    }
+                } else {
+                    incorrectCount++;
+                    incorrectTopics.add(q.topic);
+                    
+                    // Thêm thông báo đáp án đúng (vì không chọn => trả lời sai)
+                    const correctMessage = document.createElement('div');
+                    correctMessage.classList.add('correct-answer');
+                    correctMessage.textContent = `Đáp án đúng: ${correctAnswer} (Chưa chọn)`;
+                    questionElement.appendChild(correctMessage);
+                }
+            });
+
+            // Hiển thị kết quả
+            let conclusionHtml = '';
+            if (incorrectTopics.size > 0) {
+                conclusionHtml = `
+                    <div class="conclusion">
+                        **Kết luận & Lưu ý:** Em cần ôn tập kỹ hơn các nội dung về: 
+                        **${Array.from(incorrectTopics).join(', ')}**.
+                    </div>
+                `;
+            } else {
+                conclusionHtml = `
+                    <div class="conclusion" style="border-left: 5px solid #4caf50; background-color: #e8f5e9;">
+                        **Chúc mừng!** Em đã hoàn thành xuất sắc bài kiểm tra, trả lời đúng tất cả các câu hỏi.
+                    </div>
+                `;
+            }
+
+            resultsDiv.innerHTML = `
+                <p>Tổng số câu hỏi: ${allQuestions.length}</p>
+                <p class="correct-count">Số câu trả lời **ĐÚNG**: ${correctCount}</p>
+                <p class="incorrect-count">Số câu trả lời **SAI**: ${incorrectCount}</p>
+                ${conclusionHtml}
+            `;
+            
+            // Ẩn/Hiện nút
+            submitBtn.style.display = 'none';
+            reviewBtn.style.display = 'inline-block';
+            restartBtn.style.display = 'inline-block';
+            resultsDiv.style.display = 'block';
+
+            // Cuộn lên kết quả
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Hàm xem lại bài
+        function reviewQuiz() {
+            shuffledQuestions.forEach((q, index) => {
+                const questionElement = document.querySelector(`.question-item[data-question-id="${q.id}"]`);
+                const userAnswer = userAnswers[q.id];
+                const correctAnswer = q.answer;
+                
+                // Xóa highlight cũ
+                questionElement.querySelectorAll('label').forEach(label => label.style.backgroundColor = 'transparent');
+                
+                // Loại bỏ class cũ
+                questionElement.classList.remove('correct', 'incorrect');
+                
+                // Tô màu theo kết quả
+                if (userAnswer === correctAnswer) {
+                    questionElement.classList.add('correct');
+                } else {
+                    questionElement.classList.add('incorrect');
+                }
+
+                // Tô màu/highlight đáp án đúng và đáp án chọn sai
+                questionElement.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    const label = radio.parentElement;
+                    if (radio.value === correctAnswer) {
+                        // Đáp án đúng luôn tô màu xanh nhạt
+                        label.style.backgroundColor = '#e8f5e9'; 
+                    } else if (radio.value === userAnswer && radio.value !== correctAnswer) {
+                        // Đáp án sai đã chọn tô màu đỏ nhạt
+                        label.style.backgroundColor = '#fbe9e7'; 
+                    }
+                });
+            });
+            
+            // Ẩn nút "Xem lại bài" (vì đã xem lại)
+            reviewBtn.style.display = 'none';
+        }
+
+        // Hàm làm lại bài
+        function restartQuiz() {
+            userAnswers = {};
+            // Xóa highlight và thông báo
+            document.querySelectorAll('.question-item').forEach(item => {
+                item.classList.remove('correct', 'incorrect');
+                item.querySelectorAll('.correct-answer, .incorrect-answer').forEach(el => el.remove());
+                item.querySelectorAll('label').forEach(label => label.style.backgroundColor = 'transparent');
+                item.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                    radio.disabled = false;
+                });
+            });
+            // Hiển thị lại bài mới (xáo trộn)
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' }); // Cuộn lên đầu trang
+        }
+
+        // Khởi tạo bài trắc nghiệm khi tải trang
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+
+</body>
+</html>
